@@ -124,7 +124,7 @@ assert(odakyuTama.includes('小田急多摩線'), '小田急多摩線の駅名�
 const yokohamaLine = STATION_TO_LINES['八王子'].map(e => e.line);
 assert(yokohamaLine.includes('JR横浜線'), '横浜線を八王子まで延長（公式20駅）');
 const keiyoLine = STATION_TO_LINES['蘇我'].map(e => e.line);
-assert(keiyoLine.includes('JR京葉線'), '京葉線を蘇我まで延長（公式19駅）');
+assert(keiyoLine.includes('JR京葉線'), '京葉線を蘇我まで延長（東京〜蘇我 18駅）');
 const kurihama = STATION_TO_LINES['久里浜'].map(e => e.line);
 assert(kurihama.includes('JR横須賀線'), '横須賀線を久里浜まで延長');
 const nambuBranch = STATION_TO_LINES['八丁畷'].map(e => e.line);
@@ -197,7 +197,7 @@ for (const [lm, expectStn] of [
 }
 // グラフ未収録路線の最寄り駅ランドマークは保留（推測しない）
 const motherFarm = resolveStation('マザー牧場');
-assert(!motherFarm.landmark, 'マザー牧場: 内房線未収録のため保留（推測しない）');
+assert(motherFarm.station === '君津' && !!motherFarm.landmark, 'マザー牧場: 君津へ解決（内房線を収録）');
 
 // 2-2h. v2.25.3 駅名の略称/表記揺れエイリアス（resolveStation 経由）
 for (const [alias, expectStn] of [
@@ -224,8 +224,8 @@ for (const [alias, expectStn] of [
   ['京浜鶴見', '京急鶴見'], ['京浜久里浜', '京急久里浜'], ['京浜長沢', '京急長沢'],
   ['羽田空港国際線ターミナル', '羽田空港第3ターミナル'], ['花月園前', '花月総持寺'],
   ['仲木戸', '京急東神奈川'], ['産業道路', '大師橋'], ['新逗子', '逗子・葉山'],
-  ['葛飾', '京成西船'], ['センター競馬場前', '船橋競馬場'], ['国鉄千葉駅前', '千葉中央'],
-  ['京成千葉', '千葉中央'], ['荒川', '八広'], ['成田空港(旧)', '東成田'],
+  ['葛飾', '京成西船'], ['センター競馬場前', '船橋競馬場'], ['国鉄千葉駅前', '京成千葉'],
+  ['京成千葉', '京成千葉'], ['荒川', '八広'], ['成田空港(旧)', '東成田'],
   ['多摩川園', '多摩川'], ['二子玉川園', '二子玉川'], ['南町田', '南町田グランベリーパーク'],
   ['多磨墓地前', '多磨'], ['北多磨', '白糸台'], ['西武遊園地', '多摩湖'],
   ['遊園地西', '西武園ゆうえんち'], ['六会', '六会日大前'], ['新横浜北', '北新横浜'],
@@ -275,7 +275,7 @@ assert(kasiwa.station === '霞ケ関' && !kasiwa.ambiguous, '霞ケ関（ケ表�
 const ichigayaRoute = computeRoutes('市ヶ谷', '駒込');
 assert(ichigayaRoute.routes && ichigayaRoute.routes[0].summary.transfers === 0, '市ヶ谷→駒込: 南北線直通0乗換（表記ゆれ統合）');
 const kitaRoute = computeRoutes('北千住', '綾瀬');
-assert(kitaRoute.routes && kitaRoute.routes[0].segments.some(s => s.line === '東京メトロ千代田線' || s.line === 'JR常磐線快速'), '北千住→綾瀬: 千代田線または常磐線で直通（#14で常磐線各停・快速に綾瀬追加）');
+assert(kitaRoute.routes && kitaRoute.routes[0].segments.some(s => s.line === '東京メトロ千代田線' || s.line === 'JR常磐線各停'), '北千住→綾瀬: 千代田線または常磐線各停で直通（快速は綾瀬に停車しない）');
 const shinbashiRoute = computeRoutes('有楽町', '品川');
 assert(shinbashiRoute.routes && shinbashiRoute.routes[0].segments.some(s => (s.line === '京浜東北線' || s.line === 'JR山手線') && s.stops === 5), '有楽町→品川: 京浜東北線または山手線で新橋・浜松町・田町・高輪ゲートウェイ経由（5駅・公式駅順）');
 const asakusaBridge = computeRoutes('浅草橋', '森下');

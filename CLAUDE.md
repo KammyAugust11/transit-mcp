@@ -1,6 +1,6 @@
 # Tokyo Transit MCP Server — Claude Code 用プロジェクトガイド
 
-東京圏の公共交通情報（鉄道・バス・水上バス・フェリー・空港フライト・コミュニティバス・シェアサイクル）を1つのMCPサーバーで横断検索するサーバーです。ODPT・気象庁(JMA)・GBFS・GTFS を統合し、天候・運行情報を加味した**留意メモ（LLM 向け）**を日本語・英語・中国語で生成します（ja/zh は `【留意】`、en は `[Note]`）。
+関東1都6県の公共交通情報（鉄道・バス・水上バス・フェリー・空港フライト・コミュニティバス・シェアサイクル）を1つのMCPサーバーで横断検索するサーバーです。ODPT・気象庁(JMA)・GBFS・GTFS を統合し、天候・運行情報を加味した**留意メモ（LLM 向け）**を日本語・英語・中国語で生成します（ja/zh は `【留意】`、en は `[Note]`）。
 
 **並行作業・開発規約は分割ルールにあります**: `.claude/rules/`（所有権・並行worktree・検証ゲート・コーディング規約）と `.claude/agents/`（ドメイン別サブエージェント）を参照してください。
 
@@ -9,6 +9,7 @@
 ## 前提条件
 
 - **Node.js 18+**（ESM・`import` 構文。`"type": "module"`）
+  - **Node.js 22.13+** では組み込み `node:sqlite`（外部 npm 依存ゼロ）により、L2 永続キャッシュ＋障害時 stale フォールバック（`.cache/transit-cache.sqlite`）および Worker 索引化 GTFS ストア（`.cache/gtfs-index.sqlite`・FTS5 trigram／座標索引）が自動有効化されます。Node 18/20 環境や `TOKYO_TRANSIT_SQLITE_CACHE=off` では従来のインメモリ＋`.cache/gtfs/*.zip` キャッシュへ自動フォールバックします（リアルタイム系・ユーザー座標は非永続化）。
 - リポジトリ直下で `npm install` 済み（依存: `@modelcontextprotocol/sdk`・`axios`・`adm-zip`・`dotenv`）
 
 ## セットアップ（Claude Code から利用する場合）
